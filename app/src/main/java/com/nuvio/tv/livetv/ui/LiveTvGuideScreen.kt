@@ -200,6 +200,8 @@ fun LiveTvGuideScreen(
         Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Background))
         return
     }
+    val guideLook by viewModel.settings.collectAsStateWithLifecycle()
+    GuideTheme(guideLook.guideTheme) {
     LiveTvGuideScreenBody(
         onOpenFullscreen = onOpenFullscreen,
         onOpenSettings = onOpenSettings,
@@ -212,6 +214,7 @@ fun LiveTvGuideScreen(
         onReturnTo = onReturnTo,
         viewModel = viewModel
     )
+    }
 }
 
 @Composable
@@ -1111,7 +1114,7 @@ private fun LiveTvGuideScreenBody(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .guideBackdrop(settings.guideBackdrop)
+            .guideThemePage(settings.guideTheme, settings.guideBackdrop)
             .onGloballyPositioned { rootBounds = it.boundsInRoot() }
             .onFocusChanged {
                 if (it.hasFocus && !guideHasFocus) lastKeyAt = System.currentTimeMillis()

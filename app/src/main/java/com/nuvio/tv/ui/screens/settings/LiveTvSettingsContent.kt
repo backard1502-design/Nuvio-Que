@@ -915,6 +915,16 @@ internal fun LiveTvSettingsContent(
                     onToggle = { toggle("layout") },
                     focusFirst = firstFocus(LiveTvPage.GUIDE)
                 ) {
+                    SettingsActionRow(
+                        title = context.getString(R.string.iptv_settings_guide_theme),
+                        subtitle = context.getString(R.string.iptv_settings_guide_theme_hint),
+                        value = when (com.nuvio.tv.livetv.ui.normalizeGuideTheme(s.guideTheme)) {
+                            "q" -> context.getString(R.string.iptv_settings_guide_theme_q)
+                            "friend" -> context.getString(R.string.iptv_settings_guide_theme_friend)
+                            else -> context.getString(R.string.iptv_settings_guide_theme_nuvio)
+                        },
+                        onClick = { update { it.copy(guideTheme = com.nuvio.tv.livetv.ui.nextGuideTheme(it.guideTheme)) } }
+                    )
                     SubHeading(context.getString(R.string.iptv_settings_top_of_the_guide))
                     SettingsToggleRow(
                         context.getString(R.string.iptv_settings_show_info_panel),

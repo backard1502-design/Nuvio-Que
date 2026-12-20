@@ -195,6 +195,11 @@
     <string name="iptv_settings_every_on_demand_category_you_hid_comes_back">"Every On Demand category you hid comes back."</string>
     <string name="iptv_settings_show">"Show"</string>
     <string name="iptv_settings_guide_layout">"Guide Layout"</string>
+    <string name="iptv_settings_guide_theme">"Guide theme"</string>
+    <string name="iptv_settings_guide_theme_hint">"Celestial Q is a bright blue Sky Q-style page with a white focus. TV Friend is a flat navy page with lighter rows. Nuvio keeps the original guide."</string>
+    <string name="iptv_settings_guide_theme_nuvio">"Nuvio"</string>
+    <string name="iptv_settings_guide_theme_q">"Celestial Q"</string>
+    <string name="iptv_settings_guide_theme_friend">"TV Friend"</string>
     <string name="iptv_settings_what_the_guide_shows_and_how_much_fits">"What the guide shows and how much fits"</string>
     <string name="iptv_settings_top_of_the_guide">"Top of the Guide"</string>
     <string name="iptv_settings_show_info_panel">"Show Info Panel"</string>

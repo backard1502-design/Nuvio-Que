@@ -322,6 +322,10 @@ internal fun androidx.compose.ui.graphics.drawscope.DrawScope.drawGuideBackdrop(
  */
 @Composable
 internal fun guideSurface(): Color {
+    when (LocalGuideThemeId.current) {
+        "q" -> return Color.White.copy(alpha = 0.10f)
+        "friend" -> return Color(0xFF2D459A)
+    }
     // The same dark, see-through glass as the info panel at the top (glassColor): the theme's
     // background, not its lighter "elevated" grey, which read as a different, flatter material
     // next to it. The tiles also get a soft white edge (see ProgramBlock/channel cell) — the
@@ -334,6 +338,10 @@ internal fun guideSurface(): Color {
 /** Shows on now, and the group on screen: a step lighter than [guideSurface] (same glass, lifted with white). */
 @Composable
 internal fun guideSurfaceVariant(): Color {
+    when (LocalGuideThemeId.current) {
+        "q" -> return Color.White.copy(alpha = 0.16f)
+        "friend" -> return Color(0xFF3A52A8)
+    }
     val c = NuvioTheme.colors.Background
     val base = if (c.luminance() < 0.003f) Color(0xFF0E0E12) else c
     val alpha = when (LocalGuideDarkness.current) { "solid" -> 0.96f; "standard" -> 0.58f; else -> 0.72f }
@@ -349,6 +357,10 @@ internal data class LiveCellColors(val background: Color, val border: Color, val
 @Composable
 internal fun liveCellColors(focused: Boolean, idle: Color, idleText: Color = NuvioTheme.colors.TextPrimary): LiveCellColors {
     if (!focused) return LiveCellColors(idle, Color.Transparent, idleText)
+    when (LocalGuideThemeId.current) {
+        "q" -> return LiveCellColors(Color(0xFFEEF3FF), Color.Transparent, Color(0xFF0A2C7E))
+        "friend" -> return LiveCellColors(Color(0xFFEEF3FF), Color.Transparent, Color(0xFF0A1753))
+    }
     return if (LocalLiveSolidHighlight.current) {
         LiveCellColors(NuvioTheme.colors.Secondary, Color.Transparent, NuvioTheme.colors.OnSecondary)
     } else {
@@ -396,13 +408,20 @@ internal fun LiveFocusRow(
 }
 
 @Composable
-internal fun focusedTextColor(focused: Boolean): Color =
-    if (focused && LocalLiveSolidHighlight.current) NuvioTheme.colors.OnSecondary else NuvioTheme.colors.TextPrimary
+internal fun focusedTextColor(focused: Boolean): Color = when {
+    focused && LocalGuideThemeId.current == "q" -> Color(0xFF0A2C7E)
+    focused && LocalGuideThemeId.current == "friend" -> Color(0xFF0A1753)
+    focused && LocalLiveSolidHighlight.current -> NuvioTheme.colors.OnSecondary
+    else -> NuvioTheme.colors.TextPrimary
+}
 
 @Composable
-internal fun focusedSecondaryTextColor(focused: Boolean): Color =
-    if (focused && LocalLiveSolidHighlight.current) NuvioTheme.colors.OnSecondary.copy(alpha = 0.8f)
-    else NuvioTheme.colors.TextSecondary
+internal fun focusedSecondaryTextColor(focused: Boolean): Color = when {
+    focused && LocalGuideThemeId.current == "q" -> Color(0xFF0A2C7E).copy(alpha = 0.75f)
+    focused && LocalGuideThemeId.current == "friend" -> Color(0xFF0A1753).copy(alpha = 0.75f)
+    focused && LocalLiveSolidHighlight.current -> NuvioTheme.colors.OnSecondary.copy(alpha = 0.8f)
+    else -> NuvioTheme.colors.TextSecondary
+}
 
 /**
  * A channel logo, fitted (not cropped) into a wide box: logos are usually see-through pictures

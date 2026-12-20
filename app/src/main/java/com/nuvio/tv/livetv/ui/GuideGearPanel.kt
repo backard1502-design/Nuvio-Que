@@ -138,6 +138,21 @@ internal fun GuideGearPanel(
                     part(Modifier.weight(1f), GuideInfoPart.DESCRIPTION, stringResource(R.string.iptv_guide_description))
                 }
                 heading(stringResource(R.string.iptv_gg_layout))
+                GearRow(Modifier.fillMaxWidth(), onClick = {
+                    onChange { it.copy(guideTheme = nextGuideTheme(it.guideTheme)) }
+                }) { focused ->
+                    Column(Modifier.weight(1f)) {
+                        LiveText(stringResource(R.string.iptv_settings_guide_theme), size = 13.sp, weight = if (focused) FontWeight.Bold else FontWeight.Medium, color = gearText(focused))
+                    }
+                    LiveText(
+                        when (normalizeGuideTheme(settings.guideTheme)) {
+                            "q" -> stringResource(R.string.iptv_settings_guide_theme_q)
+                            "friend" -> stringResource(R.string.iptv_settings_guide_theme_friend)
+                            else -> stringResource(R.string.iptv_settings_guide_theme_nuvio)
+                        },
+                        size = 12.sp, color = gearText(focused, dim = true)
+                    )
+                }
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     toggle(Modifier.weight(1f), stringResource(R.string.iptv_gg_preview), stringResource(R.string.iptv_gg_preview_hint), settings.showPreview) {
                         onChange { it.copy(showPreview = !it.showPreview) }

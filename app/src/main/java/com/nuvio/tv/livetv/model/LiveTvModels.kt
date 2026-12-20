@@ -659,6 +659,11 @@ data class LiveTvSettings(
     val panelBackground: String = "darker",
     /** How dark the info panel above the guide and the guide's bars are (the play bar has its own, [panelBackground]). */
     val guideInfoBackground: String = "darker",
+    /**
+     * Live TV guide look: "nuvio" (unchanged), "q" (Celestial Q, Sky Q-style blue page and
+     * white focus) or "friend" (TV Friend, flat navy page and lighter rows).
+     */
+    val guideTheme: String = "nuvio",
     /** The backdrop behind the guide, Sports hub and On Demand: "auto" (match the theme, the default), "onyx", or an app icon color: "original", "arctic", "emerald", "rose", "copper", "graphite". */
     val guideBackdrop: String = "auto",
     /** The row of recently watched channels at the bottom of the full info panel (OK). */
